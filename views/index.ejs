@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Tracker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div>
+                <h1>Workout Tracker</h1>
+                <p class="subtitle">Pregled treninga, ukupnih brojki i proseka</p>
+            </div>
+            <a href="/new" class="btn-primary">+ Novi trening</a>
+        </header>
+
+      
+        <section class="stats-grid">
+            <div class="card stat">
+                <span class="label">Ukupno treninga</span>
+                <strong class="value"><%= stats.totalWorkouts %></strong>
+                <small>Cali: <%= stats.caliCount %> · Gym: <%= stats.gymCount %></small>
+            </div>
+
+            <div class="card stat">
+                <span class="label">Sklekovi (ukupno)</span>
+                <strong class="value"><%= stats.totalPushups %></strong>
+                <small>Prosek: <%= stats.avgPushups %> / cali trening</small>
+            </div>
+
+            <div class="card stat">
+                <span class="label">Propadanja (ukupno)</span>
+                <strong class="value"><%= stats.totalDips %></strong>
+                <small>Prosek: <%= stats.avgDips %> / cali trening</small>
+            </div>
+
+            <div class="card stat">
+                <span class="label">Zgibovi (ukupno)</span>
+                <strong class="value"><%= stats.totalPullups %></strong>
+                <small>Prosek: <%= stats.avgPullups %> / cali trening</small>
+            </div>
+
+            <div class="card stat">
+                <span class="label">Čučnjevi (ukupno)</span>
+                <strong class="value"><%= stats.totalSquats %></strong>
+                <small>Prosek: <%= stats.avgSquats %> / cali trening</small>
+            </div>
+        </section>
+
+        
+        <section class="section">
+            <h2>Calisthenics istorija</h2>
+            <% if (caliWorkouts.length === 0) { %>
+                <p class="empty">Još nema upisanih calisthenics treninga.</p>
+            <% } else { %>
+                <div class="list">
+                    <% caliWorkouts.forEach(w => { %>
+                        <div class="card item">
+                            <div class="item-top">
+                                <strong><%= new Date(w.date).toLocaleDateString('sr-RS') %></strong>
+                                <form action="/cali/<%= w._id %>?_method=DELETE" method="POST">
+                                    <button type="submit" class="btn-danger">Obriši</button>
+                                </form>
+                            </div>
+                            <dl class="numbers">
+                                <div><dt>Sklekovi</dt><dd><%= w.pushups %></dd></div>
+                                <div><dt>Propadanja</dt><dd><%= w.dips %></dd></div>
+                                <div><dt>Zgibovi</dt><dd><%= w.pullups %></dd></div>
+                                <div><dt>Čučnjevi</dt><dd><%= w.squats %></dd></div>
+                                <div><dt>Trčanje</dt><dd><%= w.runningKm %> km</dd></div>
+                            </dl>
+                            <% if (w.notes) { %>
+                                <p class="notes"><%= w.notes %></p>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+       
+        <section class="section">
+            <h2>Gym istorija</h2>
+            <% if (gymWorkouts.length === 0) { %>
+                <p class="empty">Još nema upisanih gym treninga.</p>
+            <% } else { %>
+                <div class="list">
+                    <% gymWorkouts.forEach(w => { %>
+                        <div class="card item">
+                            <div class="item-top">
+                                <strong><%= new Date(w.date).toLocaleDateString('sr-RS') %></strong>
+                                <form action="/gym/<%= w._id %>?_method=DELETE" method="POST">
+                                    <button type="submit" class="btn-danger">Obriši</button>
+                                </form>
+                            </div>
+                            <% w.exercises.forEach(ex => { %>
+                                <p class="metrics">
+                                    <b><%= ex.name %></b> — <%= ex.sets %>x<%= ex.reps %> @ <%= ex.weightKg %> kg
+                                </p>
+                            <% }) %>
+                            <% if (w.notes) { %>
+                                <p class="notes"><%= w.notes %></p>
+                            <% } %>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+    </div>
+</body>
+</html>

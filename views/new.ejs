@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novi trening</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+
+    <div class="container">
+        <h1>Dodaj novi trening</h1>
+        <a href="/" class="btn-secondary">← Nazad na statistike</a>
+
+
+
+        <form action="/workouts" method="POST" class="card form">
+            <label for="type">Tip treninga:</label>
+            <select name="type" id="type" required>
+                <option value="calisthenics">Calisthenics</option>
+                <option value="gym">Gym (teretana)</option>
+            </select>
+
+
+
+
+
+            <label for="date">Datum:</label>
+            <input type="date" name="date" id="date">
+
+           
+            <div id="cali-fields">
+                <h3>Calisthenics vežbe</h3>
+                <label>Sklekovi:</label>
+                <input type="number" name="pushups" min="0" value="0">
+                <label>Propadanja:</label>
+                <input type="number" name="dips" min="0" value="0">
+                <label>Zgibovi:</label>
+                <input type="number" name="pullups" min="0" value="0">
+                <label>Čučnjevi:</label>
+                <input type="number" name="squats" min="0" value="0">
+                <label>Trčanje (km):</label>
+                <input type="number" name="runningKm" min="0" step="0.1" value="0">
+            </div>
+
+
+
+
+
+
+
+
+            <div id="gym-fields" style="display: none;">
+                <h3>Gym vežba</h3>
+                <label>Naziv vežbe:</label>
+                <input type="text" name="exerciseName" placeholder="npr. Bench Press">
+                <label>Serije:</label>
+                <input type="number" name="sets" min="1" value="1">
+                <label>Ponavljanja:</label>
+                <input type="number" name="reps" min="1" value="10">
+                <label>Težina (kg):</label>
+                <input type="number" name="weightKg" min="0" step="0.5" value="0">
+            </div>
+            <label for="notes">Napomena:</label>
+            <textarea name="notes" id="notes" rows="3" placeholder="npr. kratke pauze, prsluk 10kg..."></textarea>
+            <button type="submit" class="btn-primary">Sačuvaj trening</button>
+        </form>
+    </div>
+
+
+
+
+
+
+    <script>
+        const typeSelect = document.getElementById('type');
+        const caliFields = document.getElementById('cali-fields');
+        const gymFields = document.getElementById('gym-fields');
+        typeSelect.addEventListener('change', () => {
+            if (typeSelect.value === 'calisthenics') {
+                caliFields.style.display = 'block';
+                gymFields.style.display = 'none';
+            } else {
+                caliFields.style.display = 'none';
+                gymFields.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
